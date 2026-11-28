@@ -10,7 +10,7 @@ services:
     runtime: python
     plan: free
     rootDir: Student_Career_Management_System
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate --run-syncdb && python manage.py seed_templates
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate && python manage.py seed_templates
     startCommand: gunicorn careerhub.wsgi:application
     envVars:
       - key: PYTHON_VERSION
