@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CareerCompass{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head>
+<body><div class="app-shell">
+{% if user.is_authenticated %}<aside class="sidebar"><a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">✦</span> CareerCompass</a>
+<div class="side-label">WORKSPACE</div><a href="{% url 'dashboard' %}">⌂ &nbsp; Overview</a><a href="{% url 'profile' %}">◉ &nbsp; Student profile</a><a href="{% url 'resume_list' %}">▤ &nbsp; My resumes</a><a href="{% url 'template_gallery' %}">▧ &nbsp; Templates</a><a href="{% url 'ats_checker' %}">◎ &nbsp; ATS checker</a><a href="{% url 'career_center' %}">✧ &nbsp; Career studio</a>
+{% if user.is_staff %}<div class="side-label">MANAGEMENT</div><a href="{% url 'admin_dashboard' %}">▦ &nbsp; Admin insights</a><a href="/admin/">⚙ &nbsp; Django admin</a>{% endif %}
+<div class="sidebar-bottom"><div class="avatar">{{ user.username|slice:":1"|upper }}</div><div><b>{{ user.get_full_name|default:user.username }}</b><small>Student workspace</small></div><a class="logout" href="{% url 'logout' %}">↗</a></div></aside>{% endif %}
+<main class="main-area">{% if user.is_authenticated %}<header class="topbar"><span class="eyebrow">STUDENT CAREER WORKSPACE</span><div><span class="top-user">{{ user.first_name|default:user.username }}</span><a class="top-link" href="{% url 'logout' %}">Sign out</a></div></header>{% endif %}
+<div class="content">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</div>
+</main></div>
+{% if user.is_authenticated %}<div class="assistant-fab"><a href="{% url 'career_center' %}" title="Open AI Career Studio">✦ <span>AI Career Guide</span></a></div>{% endif %}
+<script src="{% static 'js/app.js' %}"></script></body></html>
