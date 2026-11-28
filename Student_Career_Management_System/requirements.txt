@@ -7,3 +7,6 @@ python-docx>=1.1
 Pillow>=10.0
 # Optional PostgreSQL driver (only needed if DB_ENGINE=postgresql)
 psycopg[binary]>=3.2
+dj-database-url>=2.2
+gunicorn>=23.0
+whitenoise>=6.8
